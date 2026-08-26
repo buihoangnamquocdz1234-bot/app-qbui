@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,
+initial-scale=1.0,
+maximum-scale=1.0,
+user-scalable=no,
+viewport-fit=cover">
+
+<title>ZEROLUX</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+    background: #07080c;
+    overflow: hidden;
+}
+
+body {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: #07080c;
+    color: #fff;
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Display",
+        "Segoe UI",
+        sans-serif;
+}
+
+.app {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(80, 50, 150, .10),
+            transparent 40%
+        ),
+        #07080c;
+}
+
+/* ===== HEADER ===== */
+
+.header {
+    width: 100%;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    border-bottom: 1px solid #20232b;
+}
+
+.header-title {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.header-btn {
+    position: absolute;
+
+    width: 52px;
+    height: 52px;
+
+    border-radius: 50%;
+
+    border: 1px solid #292d36;
+
+    background: #15171d;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #eee;
+    font-size: 28px;
+}
+
+.menu-btn {
+    left: 15px;
+}
+
+.close-btn {
+    right: 15px;
+}
+
+/* ===== MAIN ===== */
+
+.main {
+    width: 100%;
+    max-width: 600px;
+
+    margin: auto;
+
+    padding:
+        70px 25px
+        calc(40px + env(safe-area-inset-bottom));
+
+    text-align: center;
+}
+
+/* ===== LOGO ===== */
+
+.logo {
+    font-size: clamp(38px, 11vw, 60px);
+
+    font-weight: 900;
+
+    letter-spacing: 7px;
+
+    background: linear-gradient(
+        90deg,
+        #9147ff,
+        #c24cff,
+        #9147ff
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    line-height: 1.1;
+}
+
+.subtitle {
+    margin-top: 12px;
+
+    color: #777985;
+
+    font-size: 11px;
+
+    letter-spacing: 6px;
+}
+
+/* ===== LOGIN ===== */
+
+.login {
+    width: 100%;
+
+    margin-top: 75px;
+}
+
+.input {
+    display: block;
+
+    width: 100%;
+    height: 68px;
+
+    border-radius: 24px;
+
+    border: 1px solid #30323d;
+
+    background: rgba(24, 24, 34, .92);
+
+    color: white;
+
+    padding: 0 22px;
+
+    outline: none;
+
+    font-size: 16px;
+
+    font-family: inherit;
+}
+
+.input::placeholder {
+    color: #777987;
+}
+
+.input:focus {
+    border-color: #8b45ff;
+
+    box-shadow:
+        0 0 20px rgba(139, 69, 255, .15);
+}
+
+/* ===== BUTTON ===== */
+
+.btn {
+    display: block;
+
+    width: 100%;
+    height: 68px;
+
+    margin-top: 18px;
+
+    border: none;
+
+    border-radius: 24px;
+
+    font-family: inherit;
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+    color: white;
+
+    background: linear-gradient(
+        90deg,
+        #713cff,
+        #bd3fff
+    );
+
+    box-shadow:
+        0 8px 30px rgba(123, 50, 255, .22);
+
+    transition: transform .15s;
+}
+
+.btn:active {
+    transform: scale(.97);
+}
+
+.free {
+    background: #15151f;
+
+    border: 1px solid #30323d;
+
+    box-shadow: none;
+}
+
+/* ===== INFO ===== */
+
+.info {
+    margin-top: 75px;
+}
+
+.info-title {
+    color: #777987;
+
+    font-size: 11px;
+
+    letter-spacing: 6px;
+
+    margin-bottom: 20px;
+}
+
+.info-row {
+    width: 100%;
+
+    display: flex;
+
+    gap: 15px;
+}
+
+.info-card {
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 22px 10px;
+
+    border-radius: 22px;
+
+    border: 1px solid #30323d;
+
+    background: rgba(24, 24, 34, .9);
+}
+
+.info-card strong {
+    display: block;
+
+    font-size: 15px;
+
+    letter-spacing: 1px;
+}
+
+.info-card span {
+    display: block;
+
+    margin-top: 7px;
+
+    font-size: 11px;
+
+    color: #777987;
+}
+
+/* ===== MOBILE ===== */
+
+@media (max-width: 430px) {
+
+    .main {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .logo {
+        letter-spacing: 5px;
+    }
+
+    .subtitle {
+        letter-spacing: 5px;
+    }
+
+    .login {
+        margin-top: 65px;
+    }
+}
+
+/* ===== CHỐNG TRÀN VIỀN ===== */
+
+img,
+video,
+iframe,
+canvas,
+svg {
+    max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+    max-width: 100%;
+}
+
+* {
+    max-width: 100%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <header class="header">
+
+        <div class="header-btn menu-btn">
+            ☰
+        </div>
+
+        <div class="header-title">
+            ZEROLUX
+        </div>
+
+        <div class="header-btn close-btn">
+            ×
+        </div>
+
+    </header>
+
+
+    <main class="main">
+
+        <div class="logo">
+            ZEROLUX
+        </div>
+
+        <div class="subtitle">
+            PREMIUM CONTROL SYSTEM
+        </div>
+
+
+        <section class="login">
+
+            <input
+                class="input"
+                id="key"
+                type="text"
+                placeholder="Enter ZEROLUX key..."
+                autocomplete="off"
+                spellcheck="false"
+            >
+
+            <button
+                class="btn"
+                onclick="login()">
+                LOGIN
+            </button>
+
+            <button
+                class="btn free"
+                onclick="freeKey()">
+                GET FREE KEY
+            </button>
+
+        </section>
+
+
+        <section class="info">
+
+            <div class="info-title">
+                INFO
+            </div>
+
+            <div class="info-row">
+
+                <div class="info-card">
+                    <strong>ZALO</strong>
+                    <span>CONTACT</span>
+                </div>
+
+                <div class="info-card">
+                    <strong>FACEBOOK</strong>
+                    <span>CONTACT</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+
+function login() {
+
+    const key =
+        document.getElementById("key").value.trim();
+
+    if (!key) {
+        alert("Vui lòng nhập ZEROLUX key!");
+        return;
+    }
+
+    alert("Key đã được nhập: " + key);
+}
+
+
+function freeKey() {
+
+    alert(
+        "Free Key\n\n" +
+        "Liên hệ ZEROLUX để nhận key."
+    );
+
+}
+
+</script>
+
+</body>
+</html>
